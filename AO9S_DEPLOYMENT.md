@@ -21,6 +21,15 @@
 
 Database migrationが新旧Podで同時利用できない上流更新は、この自動経路へ直接入れない。release note、migration、backup、rollback pointを確認してmaintenance手順で更新する。
 
+## 2026.12.0への更新
+
+上流の安定版タグ `2026.12.0`（`94c43586fb2e84f3ff5561a4e0f8e6cda4beac5b`、2026.11.1を含む）に追従する。独自機能の構成は2026.11.0から変えない。
+
+- Node.jsの要件は26.13.1のまま。pnpmは12.24.0。
+- Redis接続ライブラリがioredis v6になった。既定は従来どおりRESP2で、設定変更は不要。
+- 追加migrationは2件。`following.requestId` 列の追加と、129件以上ある `user.emojis` を128件へ切り詰める処理で、後者は `down` では復元できない。本番反映前にDBのバックアップを確保する。
+- フォロー承認では、`canFederate` による拒否を先に判定し、許可された場合だけ上流の処理でFollowアクティビティのIDを引き継ぐ。
+
 ## 2026.11.0への更新
 
 上流の安定版タグ `2026.11.0`（`dd7b4905d715d2587fa2f2cb6a88ecac8878ef0d`）に追従する。登録承認、連合のロール制限、バブル・メディアタイムライン、ステータスメッセージは維持する。NIWAは画面・ウィジェット・APIの提供を終了するが、`niwa_garden` と `user_profile.niwaLastWateredAt` は既存データを保持するため残す。保存済みのNIWAウィジェット設定は表示・編集対象から除外する。
