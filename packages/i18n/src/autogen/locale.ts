@@ -1465,6 +1465,10 @@ export interface Locale extends ILocale {
      */
     "hasChildFilesOrFolders": string;
     /**
+     * このフォルダは既定アップロード先に指定されています。削除すると、既定アップロード先は解除され、ファイルはルートにアップロードされます。
+     */
+    "uploadFolderDeletionConfirm": string;
+    /**
      * URLをコピー
      */
     "copyUrl": string;
@@ -4109,6 +4113,10 @@ export interface Locale extends ILocale {
      */
     "cannotUploadBecauseUnallowedFileType": string;
     /**
+     * アップロード先のフォルダが見つかりません。既定アップロード先の設定を確認してください。
+     */
+    "cannotUploadBecauseNoSuchFolder": string;
+    /**
      * ベータ
      */
     "beta": string;
@@ -5258,6 +5266,10 @@ export interface Locale extends ILocale {
      */
     "noDescription": string;
     /**
+     * 一度に選択できるファイルは{max}件までです
+     */
+    "driveFileSelectionLimitReached": ParameterizedString<"max">;
+    /**
      * フォローの際常に確認する
      */
     "alwaysConfirmFollow": string;
@@ -5850,6 +5862,10 @@ export interface Locale extends ILocale {
          */
         "borderThickness": string;
         /**
+         * 角丸
+         */
+        "borderRadius": string;
+        /**
          * ラベルの幅
          */
         "labelThickness": string;
@@ -6322,6 +6338,10 @@ export interface Locale extends ILocale {
          * URLプレビューの埋め込みプレイヤーを自動再生
          */
         "autoplayEmbededPlayerOfUrlPreview": string;
+        /**
+         * URLプレビューを自動展開
+         */
+        "expandUrlPreviewAutomatically": string;
         "_chat": {
             /**
              * 送信者の名前を表示
@@ -13230,6 +13250,14 @@ export interface Locale extends ILocale {
              */
             "pixelate": string;
             /**
+             * ビネット
+             */
+            "vignette": string;
+            /**
+             * ブルーム
+             */
+            "bloom": string;
+            /**
              * 色調補正
              */
             "colorAdjust": string;
@@ -13311,6 +13339,10 @@ export interface Locale extends ILocale {
              * 不透明度
              */
             "opacity": string;
+            /**
+             * 加算合成
+             */
+            "additiveBlend": string;
             /**
              * 正規化
              */
